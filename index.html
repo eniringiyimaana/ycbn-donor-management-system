@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCBN - Youth Capacity Building Network | Donor Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #c5c5c5;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(197,160,89,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(96,165,250,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(74,222,128,0.02) 0%, transparent 40%);
+            animation: bgFloat 30s ease-in-out infinite;
+        }
+        
+        @keyframes bgFloat {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(2deg) scale(1.02); }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(197,160,89,0.12);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .navbar-logo {
+            width: 48px;
+            height: 48px;
+            background: rgba(197,160,89,0.12);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c5a059;
+            font-weight: 800;
+            font-size: 18px;
+            border: 1px solid rgba(197,160,89,0.15);
+        }
+        
+        .navbar-brand-text {
+            color: #e8e8e8;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+        
+        .navbar-brand-text span {
+            color: #c5a059;
+        }
+        
+        .navbar-brand-sub {
+            font-size: 11px;
+            color: #666;
+            font-weight: 400;
+            display: block;
+            margin-top: 2px;
+        }
+        
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .navbar-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c5a059;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-links a:hover {
+            color: #e8e8e8;
+        }
+        
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #c5a059, #b08d4b);
+            color: #0a0a0a !important;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(197,160,89,0.2);
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(197,160,89,0.3);
+            color: #0a0a0a !important;
+        }
+        
+        .btn-login::after {
+            display: none !important;
+        }
+        
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-content {
+            animation-delay: 0.2s;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(197,160,89,0.12);
+            color: #c5a059;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 1px solid rgba(197,160,89,0.15);
+        }
+        
+        .hero-badge i {
+            margin-right: 6px;
+        }
+        
+        .hero-title {
+            font-size: 52px;
+            font-weight: 700;
+            color: #e8e8e8;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #c5a059, #e8d5a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-title .sub-highlight {
+            color: #e8e8e8;
+            font-weight: 300;
+            font-size: 0.5em;
+            display: block;
+            margin-top: 4px;
+            letter-spacing: 0.02em;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: #888;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+        
+        .hero-subtitle strong {
+            color: #c5a059;
+            font-weight: 500;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #c5a059, #b08d4b);
+            color: #0a0a0a;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 24px rgba(197,160,89,0.25);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(197,160,89,0.35);
+            background: linear-gradient(135deg, #d4b76a, #c5a059);
+            color: #0a0a0a;
+        }
+        
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: #c5c5c5;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.15);
+            color: #e8e8e8;
+        }
+        
+        /* Hero Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .hero-stat {
+            text-align: left;
+        }
+        
+        .hero-stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #c5a059;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        /* Hero Image */
+        .hero-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation-delay: 0.4s;
+        }
+        
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+        }
+        
+        .hero-illustration .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .hero-illustration .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 12px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-illustration .icon-item:hover {
+            background: rgba(197,160,89,0.05);
+            border-color: rgba(197,160,89,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .hero-illustration .icon-item i {
+            font-size: 28px;
+            color: #c5a059;
+        }
+        
+        .hero-illustration .icon-item span {
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+        }
+        
+        /* ============================================
+           MISSION SECTION
+           ============================================ */
+        .mission-section {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            margin-bottom: 60px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #e8e8e8;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-header h2 span {
+            color: #c5a059;
+        }
+        
+        .section-header p {
+            color: #888;
+            font-size: 16px;
+            margin-top: 8px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .mission-card {
+            padding: 32px 24px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .mission-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+            transform: translateY(-4px);
+        }
+        
+        .mission-card .icon {
+            font-size: 40px;
+            color: #c5a059;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .mission-card h3 {
+            color: #e8e8e8;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .mission-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        /* ============================================
+           CORE VALUES
+           ============================================ */
+        .values-section {
+            padding: 40px 0 60px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .value-card {
+            padding: 20px 24px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        
+        .value-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+        }
+        
+        .value-card .num {
+            color: #c5a059;
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            min-width: 24px;
+        }
+        
+        .value-card h4 {
+            color: #e8e8e8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .value-card p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           THEMATIC AREAS
+           ============================================ */
+        .thematic-section {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            margin: 60px 0;
+        }
+        
+        .thematic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .thematic-card {
+            padding: 32px 28px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .thematic-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+            transform: translateY(-4px);
+        }
+        
+        .thematic-card .icon {
+            font-size: 48px;
+            color: #c5a059;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .thematic-card h3 {
+            color: #e8e8e8;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .thematic-card p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        /* ============================================
+           IMPACT SECTION
+           ============================================ */
+        .impact-section {
+            padding: 40px 0 60px;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .impact-item {
+            text-align: center;
+            padding: 24px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+        }
+        
+        .impact-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #c5a059;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.02em;
+        }
+        
+        .impact-label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 4px;
+        }
+        
+        /* ============================================
+           FEATURES SECTION
+           ============================================ */
+        .features-section {
+            padding: 40px 0 60px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .feature-card {
+            padding: 24px 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+            transform: translateY(-4px);
+        }
+        
+        .feature-card .icon {
+            font-size: 28px;
+            color: #c5a059;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .feature-card h4 {
+            color: #e8e8e8;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           TECH STACK
+           ============================================ */
+        .tech-section {
+            padding: 40px 0 60px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(197,160,89,0.1);
+        }
+        
+        .tech-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c5a059;
+            flex-shrink: 0;
+        }
+        
+        .tech-item strong {
+            color: #e8e8e8;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        
+        .tech-item span {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            padding: 40px 0 24px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            margin-top: 40px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+        
+        .footer-brand h3 {
+            color: #e8e8e8;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .footer-brand h3 span {
+            color: #c5a059;
+        }
+        
+        .footer-brand .tagline {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        
+        .footer-brand p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+        
+        .footer-col h4 {
+            color: #e8e8e8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-col ul a {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col ul a:hover {
+            color: #c5a059;
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            font-size: 13px;
+            color: #444;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .footer-bottom .social {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .footer-bottom .social a {
+            color: #444;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-bottom .social a:hover {
+            color: #c5a059;
+        }
+        
+        .footer-bottom .creds {
+            display: flex;
+            gap: 20px;
+            color: #444;
+            font-size: 12px;
+        }
+        
+        .footer-bottom .creds span {
+            background: rgba(255,255,255,0.03);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .hero-subtitle {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-actions {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-stat {
+                text-align: center;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .thematic-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            
+            .navbar-links {
+                display: none;
+            }
+            
+            .navbar-mobile-toggle {
+                display: flex !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-illustration .icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .navbar-brand-text {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            
+            .hero-stat-number {
+                font-size: 22px;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            
+            .impact-number {
+                font-size: 32px;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .footer-bottom .creds {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+        
+        /* Mobile Menu Toggle */
+        .navbar-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #e8e8e8;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        
+        .navbar-mobile-menu {
+            display: none;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        
+        .navbar-mobile-menu.show {
+            display: block;
+        }
+        
+        .navbar-mobile-menu a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-mobile-menu a:hover {
+            color: #e8e8e8;
+        }
+        
+        .navbar-mobile-menu .btn-login {
+            display: inline-block;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- ============================================
+             NAVIGATION
+             ============================================ -->
+        <nav class="navbar">
+            <a href="#" class="navbar-brand">
+                <div class="navbar-logo">YCBN</div>
+                <div>
+                    <div class="navbar-brand-text">Youth <span>Capacity</span></div>
+                    <span class="navbar-brand-sub">Building Network</span>
+                </div>
+            </a>
+            
+            <ul class="navbar-links">
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#thematic">Thematic Areas</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="login.php" class="btn-login"><i class="bi bi-box-arrow-in-right"></i> Sign In</a></li>
+            </ul>
+            
+            <button class="navbar-mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <div class="navbar-mobile-menu" id="mobileMenu">
+                <a href="#mission">Mission</a>
+                <a href="#values">Values</a>
+                <a href="#impact">Impact</a>
+                <a href="#thematic">Thematic Areas</a>
+                <a href="#features">Features</a>
+                <a href="login.php" class="btn-login" style="display:inline-block;margin-top:8px;">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In
+                </a>
+            </div>
+        </nav>
+        
+        <!-- ============================================
+             HERO SECTION
+             ============================================ -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="bi bi-shield-heart"></i> 
+                    Youth-Led Development Organization
+                </div>
+                
+                <h1 class="hero-title">
+                    Donor Management<br>
+                    <span class="highlight">System</span>
+                    <span class="sub-highlight">Youth Capacity Building Network</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Empowering communities through <strong>sustainable WASH infrastructure</strong>, 
+                    <strong>youth-driven innovation</strong>, and <strong>digital skills training</strong> 
+                    across Uganda.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="login.php" class="btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Launch Application
+                    </a>
+                    <a href="#mission" class="btn-secondary">
+                        <i class="bi bi-chevron-down"></i>
+                        Learn More
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-target="15">0</div>
+                        <div class="hero-stat-label">Communities Served</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-target="8">0</div>
+                        <div class="hero-stat-label">Boreholes Drilled</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-target="500">0</div>
+                        <div class="hero-stat-label">Youth Trained</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-target="12">0</div>
+                        <div class="hero-stat-label">Schools Supported</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="hero-illustration">
+                    <div class="icon-grid">
+                        <div class="icon-item">
+                            <i class="bi bi-droplet"></i>
+                            <span>Safe Water</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="bi bi-recycle"></i>
+                            <span>Waste Management</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="bi bi-laptop"></i>
+                            <span>Digital Skills</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="bi bi-lightbulb"></i>
+                            <span>Innovation Hubs</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="bi bi-people"></i>
+                            <span>Youth Empowerment</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="bi bi-tree"></i>
+                            <span>Sustainability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================
+             MISSION SECTION
+             ============================================ -->
+        <section class="mission-section" id="mission">
+            <div class="section-header">
+                <h2>Our <span>Mission &amp; Vision</span></h2>
+                <p>Building resilient communities and economically empowered youth</p>
+            </div>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <span class="icon">🎯</span>
+                    <h3>Our Mission</h3>
+                    <p>To improve quality of life by delivering sustainable WASH infrastructure, strengthening educational environments, advancing hygiene and menstrual health systems, and equipping youth with innovative skills for community transformation.</p>
+                </div>
+                <div class="mission-card">
+                    <span class="icon">👁️</span>
+                    <h3>Our Vision</h3>
+                    <p>A nation where every community has access to safe water, dignified sanitation, resilient infrastructure, and youth-driven innovations that accelerate sustainable development.</p>
+                </div>
+                <div class="mission-card">
+                    <span class="icon">⚡</span>
+                    <h3>Our Approach</h3>
+                    <p>We integrate sustainable infrastructure development with digital skills training and entrepreneurship support to create resilient communities and economically empowered youth.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================
+             CORE VALUES
+             ============================================ -->
+        <section class="values-section" id="values">
+            <div class="section-header">
+                <h2>Our <span>Core Values</span></h2>
+                <p>The principles that guide every action we take and every community we serve</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="num">01</span>
+                    <div>
+                        <h4>Integrity &amp; Transparency</h4>
+                        <p>Operating with honesty and openness in all our dealings and financial management.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <span class="num">02</span>
+                    <div>
+                        <h4>Community Ownership</h4>
+                        <p>Ensuring communities lead and sustain the solutions we implement together.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <span class="num">03</span>
+                    <div>
+                        <h4>Sustainability</h4>
+                        <p>Building long-lasting solutions that continue to benefit communities for generations.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <span class="num">04</span>
+                    <div>
+                        <h4>Innovation</h4>
+                        <p>Embracing creative approaches and emerging technologies to solve local challenges.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <span class="num">05</span>
+                    <div>
+                        <h4>Inclusion &amp; Equity</h4>
+                        <p>Ensuring no one is left behind, with special focus on vulnerable populations.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <span class="num">06</span>
+                    <div>
+                        <h4>Accountability</h4>
+                        <p>Taking responsibility for our actions and delivering on our commitments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================
+             THEMATIC AREAS
+             ============================================ -->
+        <section class="thematic-section" id="thematic">
+            <div class="section-header">
+                <h2>Our <span>Thematic Areas</span></h2>
+                <p>Two core pillars driving sustainable community transformation</p>
+            </div>
+            
+            <div class="thematic-grid">
+                <div class="thematic-card">
+                    <span class="icon">💧</span>
+                    <h3>WASH &amp; Infrastructure</h3>
+                    <p>Delivering sustainable, inclusive WASH infrastructure that guarantees safe water and dignified sanitation for underserved communities. Institutionalizing comprehensive community hygiene and menstrual health systems that improve health, dignity, and educational outcomes.</p>
+                </div>
+                <div class="thematic-card">
+                    <span class="icon">🚀</span>
+                    <h3>Youth Innovation &amp; Digital Skills</h3>
+                    <p>Building a highly skilled, innovation-driven youth workforce equipped for employment and entrepreneurship. Catalyzing scalable, youth-led technological solutions that transform local social and environmental challenges into sustainable opportunities.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================
+             IMPACT SECTION
+             ============================================ -->
+        <section class="impact-section" id="impact">
+            <div class="section-header">
+                <h2>Our Growing <span>Impact</span></h2>
+                <p>Since our establishment in 2025</p>
+            </div>
+            
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-number" data-target="15">0</div>
+                    <div class="impact-label">Communities Served</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number" data-target="8">0</div>
+                    <div class="impact-label">Boreholes Drilled</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number" data-target="500">0</div>
+                    <div class="impact-label">Youth Trained</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number" data-target="12">0</div>
+                    <div class="impact-label">Schools Supported</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================
+             FEATURES SECTION
+             ============================================ -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <h2>Powerful <span>Features</span></h2>
+                <p>Everything you need to manage your donor relationships effectively</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="icon">👥</span>
+                    <h4>Donor Management</h4>
+                    <p>Comprehensive donor profiles with history, preferences, and engagement tracking</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">💳</span>
+                    <h4>Donation Processing</h4>
+                    <p>Record, verify, and track donations with automated receipt generation</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📢</span>
+                    <h4>Campaign Management</h4>
+                    <p>Create and manage fundraising campaigns with real-time progress tracking</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🤝</span>
+                    <h4>Partnership Management</h4>
+                    <p>Track organizational partnerships, MoUs, and collaboration agreements</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📄</span>
+                    <h4>Proposal &amp; Grants</h4>
+                    <p>Manage funding opportunities, proposals, and grant reporting deadlines</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">✉️</span>
+                    <h4>Communications</h4>
+                    <p>Send personalized emails, newsletters, and acknowledgments to donors</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📅</span>
+                    <h4>Event Management</h4>
+                    <p>Organize events, track participants, and manage sponsorships</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📊</span>
+                    <h4>Reports &amp; Analytics</h4>
+                    <p>Interactive dashboards and exportable reports for data-driven decisions</p>
+                </div>
+            </div>
+        </section>
+        
+      
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Youth <span>Capacity</span></h3>
+                    <div class="tagline">Building Network - YCBN</div>
+                    <p>Building the capacity of young people across Uganda through sustainable WASH infrastructure, digital skills training, and innovation-driven entrepreneurship.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#mission">Mission</a></li>
+                        <li><a href="#values">Values</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#thematic">Thematic Areas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>System</h4>
+                    <ul>
+                        <li><a href="login.php">Login</a></li>
+                        <li><a href="forgot-password.php">Reset Password</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:info@ycbn.org"><i class="bi bi-envelope me-2"></i>info@ycbn.org</a></li>
+                        <li><a href="#"><i class="bi bi-geo-alt me-2"></i>Uganda</a></li>
+                        <li><a href="https://ycbn.org" target="_blank"><i class="bi bi-globe me-2"></i>ycbn.org</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>
+                    &copy; <?= date('Y') ?> Youth Capacity Building Network (YCBN). All rights reserved.
+                </div>
+                <div class="creds">
+                    <span>🔐 Secure</span>
+                    <span>🌍 Made in Uganda</span>
+                    <span>💧 WASH &amp; Innovation</span>
+                </div>
+                <div class="social">
+                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script>
+        // ============================================
+        // FLOATING PARTICLES
+        // ============================================
+        (function() {
+            const container = document.getElementById('particles');
+            const count = 30;
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 25 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                particle.style.opacity = Math.random() * 0.4 + 0.05;
+                container.appendChild(particle);
+            }
+        })();
+        
+        // ============================================
+        // NUMBER ANIMATION
+        // ============================================
+        function animateNumber(element, target, duration = 2000) {
+            const start = 0;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(start + (target - start) * easeProgress);
+                
+                element.textContent = current.toLocaleString();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+        
+        // Animate stats on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateNumber(entry.target, target, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('[data-target]').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('show');
+        }
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('show');
+            });
+        });
+        
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
